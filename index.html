@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>React</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+<link rel="stylesheet" type="text/css" href="styles/bootstrap4/bootstrap.min.css">
+<link href="plugins/fontawesome-free-5.0.1/css/fontawesome-all.css" rel="stylesheet" type="text/css">
+<link rel="stylesheet" type="text/css" href="plugins/OwlCarousel2-2.2.1/owl.carousel.css">
+<link rel="stylesheet" type="text/css" href="plugins/OwlCarousel2-2.2.1/owl.theme.default.css">
+<link rel="stylesheet" type="text/css" href="plugins/OwlCarousel2-2.2.1/animate.css">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css" />
+
+      
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="js/jquery-3.2.1.min.js"></script>
+   <script src="styles/bootstrap4/popper.js"></script>
+   <script src="styles/bootstrap4/bootstrap.min.js"></script>
+   <script src="plugins/greensock/TweenMax.min.js"></script>
+   <script src="plugins/greensock/TimelineMax.min.js"></script>
+    <script src="plugins/scrollmagic/ScrollMagic.min.js"></script>
+    <script src="plugins/greensock/animation.gsap.min.js"></script>
+   <script src="plugins/greensock/ScrollToPlugin.min.js"></script>
+    <script src="plugins/OwlCarousel2-2.2.1/owl.carousel.js"></script>
+    <script src="plugins/scrollTo/jquery.scrollTo.min.js"></script>
+    <script src="plugins/easing/easing.js"></script>
+    <script src="js/custom.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+
+
+
+
+    <script type="module" src="/src/main.jsx"></script>
+               <script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const galleryImages = document.querySelectorAll(".gallery-img");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const closeLightbox = document.querySelector(".close-lightbox");
+
+    if (!lightbox || !lightboxImg || !closeLightbox) {
+        console.error("Lightbox HTML elements not found.");
+        return;
+    }
+
+    // OPEN LIGHTBOX
+    galleryImages.forEach(function (image) {
+
+        image.addEventListener("click", function () {
+
+            lightboxImg.src = this.src;
+            lightboxImg.alt = this.alt;
+
+            lightbox.classList.add("show");
+
+        });
+
+    });
+
+    // CLOSE USING X BUTTON
+    closeLightbox.addEventListener("click", function () {
+        lightbox.classList.remove("show");
+    });
+
+    // CLOSE WHEN BACKGROUND IS CLICKED
+    lightbox.addEventListener("click", function (event) {
+
+        if (event.target === lightbox) {
+            lightbox.classList.remove("show");
+        }
+
+    });
+
+    // CLOSE USING ESCAPE KEY
+    document.addEventListener("keydown", function (event) {
+
+        if (event.key === "Escape") {
+            lightbox.classList.remove("show");
+        }
+
+    });
+
+});
+</script>
+
+
+
+
+
+  </body>
+</html>
